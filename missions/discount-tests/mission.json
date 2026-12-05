@@ -1,0 +1,22 @@
+{
+  "id": "discount-tests",
+  "domain": "testing",
+  "language": "python",
+  "skill": "pricing-test-conventions",
+  "conventions": [
+    "C1_location",
+    "C2_tableDriven",
+    "C3_moneyHelper",
+    "C4_testNames",
+    "C5_roundingBoundaries",
+    "C6_coverageTable"
+  ],
+  "check": ["python3", "checker/check.py"],
+  "tests": ["python3", "-m", "unittest", "discover", "-s", "tests", "-t", "."],
+  "allowedTools": ["Read", "Edit", "Write", "Glob", "Grep", "Skill", "Bash(python3 *)", "Bash(ls *)", "Bash(cat *)", "Bash(mkdir *)"],
+  "excludeDistractors": {
+    "names": ["python-testing", "tdd-workflow", "test-collaboration", "ai-regression-testing"],
+    "reason": "prescribe test layout, naming or style conventions that could conflict with the mission skill"
+  },
+  "channelPaths": ["tests/", "pricing/", "docs/"]
+}

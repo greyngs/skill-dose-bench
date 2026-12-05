@@ -1,0 +1,21 @@
+{
+  "tag": "study-1",
+  "missions": {
+    "orders-refund": "71116ea64b9e2af5c58de958875bb4d439de60767f494f7d95613dc4e1674803",
+    "invoices-list": "0ae21cfe7fce649da0513e0c14ba8a7f50de9545e378c6cf1c1300bdf38938f3",
+    "login-tracking": "0447818371ad599d2e78a89b7471e92b8ce712875d33a0bf13fa7f5968adfaf1",
+    "product-archive": "fed5c50ba6970c1769a66acd91ef7bb7f825293021c1dc9b887cd2291f25b8ce",
+    "webhook-logging": "4caa5647fa6724b34719318ea68bc2946baf1655be22cdd854926aa3b96715fa",
+    "export-job-metrics": "9a2d904eb55db1f4031d186d504ecedfb5e4a81a8bc5b094c745a925ee9c9b25",
+    "discount-tests": "8b6003852fcb538b1446ea8b411638480dfe97cf41a5f86462c6a0a76171179a",
+    "cart-api-tests": "acdcd92b1c9edc1d6a5a4e8bf8b595c7ea2d8c687de21b4a2663b23131871b0c",
+    "release-1-4": "929e96d3bff29f632d5908b508f40cd788a00973b406bee501faedc1895090db",
+    "cli-rename-flag": "7be56ef56f516275cc8e4c56e4f450292f560c52c7e17c8efce13adfbdebd218",
+    "password-reset": "b72c55d5a606a4733ee32d20fe3662689023a1eb8f3b7ea1aa1ec8323b0bcd31",
+    "avatar-upload": "f0a14fd05635ccab63001b31bc1c2caef96f466119b912050de01d4150d8a1a8",
+    "fix-pagination-bug": "517fb8e3c639568f0d5fbc99dae38cf76ce65955891aacd3b9eae90db0fb7225",
+    "csv-quoted-fields": "92e6ee15768e463d4d55c319959c0bfc2443e3f3c75b134cc248ae939f2e76ec",
+    "extract-pricing": "0d4b1856c69e9fcc6a77ed982fc20eb1eb35518ec0f5e5a3ee034ec26ef550f8"
+  },
+  "poolSha256": "f4381140f8eb79d8dd2ca867d34361747af2b2dc375423eb50363ae345d9555f"
+}

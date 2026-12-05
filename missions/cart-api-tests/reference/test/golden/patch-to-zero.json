@@ -1,0 +1,14 @@
+{
+  "cart": {
+    "id": "cart-1",
+    "status": "open",
+    "items": [
+      {
+        "sku": "SKU-PEN",
+        "quantity": 1,
+        "unitPriceCents": 350
+      }
+    ],
+    "totalCents": 350
+  }
+}

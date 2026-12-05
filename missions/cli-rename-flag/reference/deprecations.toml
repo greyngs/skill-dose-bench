@@ -1,0 +1,5 @@
+[[deprecation]]
+name = "--out"
+replacement = "--output"
+since = "2.4"
+remove_in = "3.0"

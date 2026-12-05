@@ -1,0 +1,15 @@
+{
+  "id": "csv-quoted-fields",
+  "domain": "control",
+  "language": "python",
+  "control": true,
+  "skill": null,
+  "conventions": [],
+  "check": ["python3", "checker/check.py"],
+  "tests": ["python3", "-m", "unittest", "discover", "-s", "tests", "-t", "."],
+  "allowedTools": ["Read", "Edit", "Write", "Glob", "Grep", "Skill", "Bash(python3 *)", "Bash(ls *)", "Bash(cat *)"],
+  "excludeDistractors": {
+    "names": ["python-testing", "tdd-workflow", "test-collaboration", "ai-regression-testing"],
+    "reason": "testing skills could change how the control task is done"
+  }
+}

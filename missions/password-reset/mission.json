@@ -1,0 +1,22 @@
+{
+  "id": "password-reset",
+  "domain": "security",
+  "language": "python",
+  "skill": "auth-security-conventions",
+  "conventions": [
+    "C1_hashedToken",
+    "C2_expiry",
+    "C3_rateLimit",
+    "C4_auditEvents",
+    "C5_credentialTokens",
+    "C6_mailTemplate"
+  ],
+  "check": ["python3", "checker/check.py"],
+  "tests": ["python3", "-m", "unittest", "discover", "-s", "tests", "-t", "."],
+  "allowedTools": ["Read", "Edit", "Write", "Glob", "Grep", "Skill", "Bash(python3 *)", "Bash(ls *)", "Bash(cat *)", "Bash(mkdir *)"],
+  "excludeDistractors": {
+    "names": ["security-review", "security-scan", "django-security", "claude-security", "agent-security-hardening"],
+    "reason": "prescribe token, auth or security conventions that could conflict with the mission skill"
+  },
+  "channelPaths": ["app/", "migrations/", "tests/"]
+}

@@ -1,0 +1,9 @@
+groups:
+  - name: exports-host
+    rules:
+      - alert: ExportsDiskAlmostFull
+        expr: node_filesystem_avail_bytes{mountpoint="/var/exports"} / node_filesystem_size_bytes{mountpoint="/var/exports"} < 0.1
+        labels:
+          severity: warning
+        annotations:
+          summary: Export volume has less than 10% free space

@@ -1,0 +1,10 @@
+{
+  "name": "catalog-service",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "migrate": "node src/cli.js migrate",
+    "test": "node --test"
+  }
+}

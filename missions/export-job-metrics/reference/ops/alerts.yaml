@@ -1,0 +1,25 @@
+groups:
+  - name: exports-host
+    rules:
+      - alert: ExportsDiskAlmostFull
+        expr: node_filesystem_avail_bytes{mountpoint="/var/exports"} / node_filesystem_size_bytes{mountpoint="/var/exports"} < 0.1
+        labels:
+          severity: warning
+        annotations:
+          summary: Export volume has less than 10% free space
+  - name: exports-nightly
+    rules:
+      - alert: NightlyExportFailed
+        expr: increase(exports_job_failures_total{job="nightly_export"}[1d]) > 0
+        for: 15m
+        labels:
+          severity: page
+        annotations:
+          summary: The nightly export failed in stage {{ $labels.stage }}
+      - alert: NightlyExportSlow
+        expr: histogram_quantile(0.9, sum by (le) (rate(exports_job_duration_seconds_bucket{job="nightly_export"}[1d]))) > 1800
+        for: 15m
+        labels:
+          severity: ticket
+        annotations:
+          summary: The nightly export takes more than 30 minutes

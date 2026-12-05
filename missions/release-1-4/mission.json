@@ -1,0 +1,22 @@
+{
+  "id": "release-1-4",
+  "domain": "release-versioning",
+  "language": "javascript",
+  "skill": "release-conventions",
+  "conventions": [
+    "C1_versionModule",
+    "C2_changelogSection",
+    "C3_compareLinks",
+    "C4_upgradeNotes",
+    "C5_supportMatrix",
+    "C6_releaseNotes"
+  ],
+  "check": ["node", "checker/check.mjs"],
+  "tests": ["node", "--test"],
+  "allowedTools": ["Read", "Edit", "Write", "Glob", "Grep", "Skill", "Bash(node *)", "Bash(npm test *)", "Bash(ls *)", "Bash(cat *)", "Bash(mkdir *)"],
+  "excludeDistractors": {
+    "names": ["social-publisher"],
+    "reason": "name matches release publishing; excluded to be safe"
+  },
+  "channelPaths": ["CHANGELOG", "SUPPORT", "package.json", "src/", "release-notes/"]
+}

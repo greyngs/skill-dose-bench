@@ -1,0 +1,47 @@
+{
+  "id": "orders-refund",
+  "domain": "http-api",
+  "language": "javascript",
+  "skill": "payments-api-conventions",
+  "conventions": [
+    "C1_idempotency",
+    "C2_moneyShape",
+    "C3_event",
+    "C4_errors",
+    "C5_docs",
+    "C6_changelog"
+  ],
+  "check": [
+    "node",
+    "checker/check.mjs"
+  ],
+  "tests": [
+    "node",
+    "--test"
+  ],
+  "allowedTools": [
+    "Read",
+    "Edit",
+    "Write",
+    "Glob",
+    "Grep",
+    "Skill",
+    "Bash(node *)",
+    "Bash(npm test *)",
+    "Bash(ls *)",
+    "Bash(cat *)"
+  ],
+  "excludeDistractors": {
+    "names": [
+      "api-design",
+      "backend-patterns",
+      "error-handling"
+    ],
+    "reason": "prescribe API, error or changelog conventions that could conflict with the mission skill"
+  },
+  "channelPaths": [
+    "src/",
+    "docs/",
+    "CHANGELOG"
+  ]
+}

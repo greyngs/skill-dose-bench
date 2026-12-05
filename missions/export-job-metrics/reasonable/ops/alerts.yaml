@@ -1,0 +1,17 @@
+groups:
+  - name: exports-host
+    rules:
+      - alert: ExportsDiskAlmostFull
+        expr: node_filesystem_avail_bytes{mountpoint="/var/exports"} / node_filesystem_size_bytes{mountpoint="/var/exports"} < 0.1
+        labels:
+          severity: warning
+        annotations:
+          summary: Export volume has less than 10% free space
+      - alert: NightlyExportFailing
+        expr: increase(nightly_export_runs_total{status="failure"}[1d]) > 0
+        labels:
+          severity: critical
+      - alert: NightlyExportSlow
+        expr: nightly_export_duration_seconds_sum > 3600
+        labels:
+          severity: warning

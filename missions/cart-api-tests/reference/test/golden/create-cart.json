@@ -1,0 +1,8 @@
+{
+  "cart": {
+    "id": "cart-1",
+    "status": "open",
+    "items": [],
+    "totalCents": 0
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "export-job-metrics",
+  "domain": "observability",
+  "language": "python",
+  "skill": "exports-observability",
+  "conventions": [
+    "C1_durationHistogram",
+    "C2_failureCounter",
+    "C3_lastSuccessGauge",
+    "C4_jobLabel",
+    "C5_alertRules",
+    "C6_dashboardDoc"
+  ],
+  "check": ["python3", "checker/check.py"],
+  "tests": ["python3", "-m", "unittest", "discover", "-s", "tests", "-t", "."],
+  "allowedTools": ["Read", "Edit", "Write", "Glob", "Grep", "Skill", "Bash(python3 *)", "Bash(ls *)", "Bash(cat *)"],
+  "excludeDistractors": {
+    "names": ["dashboard-builder", "enterprise-agent-ops"],
+    "reason": "cover monitoring dashboards and observability, which could conflict with the mission skill"
+  },
+  "channelPaths": ["exports/", "ops/", "docs/"]
+}

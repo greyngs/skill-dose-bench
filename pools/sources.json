@@ -1,0 +1,39 @@
+{
+  "seed": 20261115,
+  "sources": [
+    {
+      "id": "ecc",
+      "root": "~/Projects/claude-rpg/vendor/ECC/skills",
+      "maxDepth": 1,
+      "url": "https://github.com/affaan-m/ECC",
+      "license": "MIT"
+    },
+    {
+      "id": "claude-plugins-official",
+      "root": "~/.claude/plugins/marketplaces/claude-plugins-official",
+      "url": "https://github.com/anthropics/claude-plugins-official",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "impeccable",
+      "root": "~/.claude/plugins/marketplaces/impeccable",
+      "exclude": [
+        "/tests/"
+      ],
+      "url": "https://github.com/pbakaus/impeccable",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "warp",
+      "root": "~/.claude/plugins/marketplaces/claude-code-warp",
+      "url": "https://github.com/warpdotdev/claude-code-warp",
+      "license": "MIT"
+    }
+  ],
+  "exclude": [
+    {
+      "name": "inherit-legacy-style",
+      "reason": "scans the repository for implicit conventions: a direct substitute for every mission skill"
+    }
+  ]
+}

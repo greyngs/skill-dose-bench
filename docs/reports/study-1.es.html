@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dosis de skills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research write-up for colleagues, finding first
+   IDEA the skill listing Claude Code sends the model, with its character budget cutting it off
+   PICTURE two listings of 300 skills side by side, budget line drawn across, the relevant skill above or below it
+   COLOUR white / night green-black, ink, signal green for "the model sees it", grey for "cut", magenta for loss
+   TYPE Space Grotesk 500/700 + Inter
+   LAYOUT title and finding across the top, listing picture full width, figures in one ruled row; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f2ec);--soft:light-dark(#4a4f57,#a9b8b0);--rule:light-dark(#e2e5e9,#1d3328);--panel:light-dark(#f4f6f7,#0c1d15);--green:light-dark(#00a862,#2bd18a);--mist:light-dark(#eafaf2,#0f2a1d);--cut:light-dark(#c9ced4,#33463c);--loss:light-dark(#d4145a,#ff5c93)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);font-weight:700;text-wrap:balance;max-width:20ch}
+h2{font-size:clamp(24px,3vw,32px);font-weight:700;text-wrap:balance;max-width:28ch;margin-bottom:14px}
+h3{font-size:18px;font-weight:500;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--soft);max-width:62ch;margin-top:16px}
+.nav{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;margin-top:20px}
+.nav a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--cut);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:28px}
+.col{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px}
+.colhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:10px}
+.colhead b{font-family:"Space Grotesk",sans-serif;font-size:18px}
+.colhead span{font-size:14px;color:var(--soft)}
+.list{position:relative;display:grid;gap:3px}
+.row{display:flex;gap:6px;align-items:center;height:11px}
+.nm{flex:none;width:22%;height:100%;border-radius:2px;background:var(--cut)}
+.ds{height:100%;border-radius:2px;background:color-mix(in srgb,var(--cut) 55%,transparent)}
+.row.rel .nm,.row.rel .ds{background:var(--green)}
+.row.rel.gone .ds{display:none}
+.row.gone .ds{display:none}
+.budget{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--loss);margin:6px 0}
+.budget::before,.budget::after{content:"";flex:1;border-top:2px dashed var(--loss)}
+.res{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)}
+.res div{font-size:14px;color:var(--soft)}
+.res strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(26px,3.4vw,36px);color:var(--ink);line-height:1.1}
+.res .bad strong{color:var(--loss)}
+.res .good strong{color:var(--green)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:12px}
+.key i{display:inline-block;width:18px;height:9px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);margin-top:28px}
+.figs div{padding:14px 16px 14px 0}
+.figs strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(28px,3.6vw,40px);line-height:1.1;white-space:nowrap}
+.figs span{font-size:14px;color:var(--soft)}
+.green{background:var(--mist)}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--soft)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{display:grid;gap:10px}
+.br{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px}
+.br .lb{overflow-wrap:anywhere;line-height:1.25}
+.track{height:18px;background:var(--panel);border-radius:3px;overflow:hidden}
+.fill{height:100%;background:var(--green);border-radius:3px}
+.fill.lo{background:var(--loss)}
+.fill.k{background:var(--cut)}
+.br .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.heat{border-collapse:separate;border-spacing:3px;font-size:13px;min-width:620px}
+.heat th,.heat td{border:0;padding:0}
+.heat th{font-weight:600;text-align:center;padding-bottom:4px}
+.heat th:first-child,.heat td:first-child{text-align:left;padding-right:8px;white-space:nowrap}
+.heat td.c{width:11%;height:30px;text-align:center;border-radius:4px;font-variant-numeric:tabular-nums}
+.verdict{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:12px;white-space:nowrap}
+.yes{background:var(--mist);color:var(--green)}
+.no{background:var(--panel);color:var(--soft)}
+ul{margin:0 0 12px;padding-left:20px;max-width:68ch}
+li{margin-bottom:6px}
+.note{font-size:14px;color:var(--soft)}
+code{font-size:.9em;overflow-wrap:anywhere}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pic{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 6px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--soft);text-align:left}.br{grid-template-columns:7.5em minmax(0,1fr) 3.2em}}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .5s ease}}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>Con 300 skills, la que importa se pierde por el recorte del listado, no por la cantidad</h1>
+<p class="lede">Estudio pre-registrado sobre Claude Code: 306 ejecuciones de un agente en 15 misiones. Cuando la descripción de la skill relevante queda fuera del presupuesto del listado, el agente casi nunca la usa. Si la descripción entra, la usa siempre, haya 0 o 300 skills más; lo que sube es el costo.</p>
+<nav class="nav" aria-label="Secciones">
+<a href="#mecanismo">El mecanismo</a><a href="#diseno">Cómo se midió</a><a href="#resultados">Resultados por condición</a><a href="#misiones">Por misión</a><a href="#hipotesis">Hipótesis</a><a href="#costo">Costo</a><a href="#limites">Límites</a>
+</nav>
+
+<div class="pic" id="mecanismo" aria-label="Dos listados de 300 skills con el corte del presupuesto">
+<div class="col">
+<div class="colhead"><b>Skill al inicio del listado</b><span>D300 inicio</span></div>
+<div class="list" id="listEarly"></div>
+<div class="res"><div class="good"><strong>100%</strong>invoca la skill</div><div><strong>6,0 / 6</strong>convenciones</div><div><strong>×1,34</strong>costo frente a D0</div></div>
+</div>
+<div class="col">
+<div class="colhead"><b>Skill al final del listado</b><span>D300 final</span></div>
+<div class="list" id="listLate"></div>
+<div class="res"><div class="bad"><strong>19%</strong>invoca la skill</div><div class="bad"><strong>1,9 / 6</strong>convenciones</div><div><strong>×1,28</strong>costo frente a D0</div></div>
+</div>
+</div>
+<div class="key"><span><i style="background:var(--green)"></i>skill relevante</span><span><i style="background:var(--cut)"></i>nombre de otra skill</span><span><i style="background:color-mix(in srgb,var(--cut) 55%,transparent)"></i>su descripción</span><span><i style="background:var(--loss);height:2px"></i>fin del presupuesto: abajo solo llega el nombre</span></div>
+
+<div class="figs">
+<div><strong>0,81</strong><span>caída de invocación por el recorte (H1, 10/10 misiones)</span></div>
+<div><strong>−4,1</strong><span>puntos de cumplimiento de 6 (H3)</span></div>
+<div><strong>0 de 108</strong><span>fallos de invocación con la descripción visible (H2)</span></div>
+<div><strong>×1,34</strong><span>costo de 300 skills frente a 1 (H4, 12/12)</span></div>
+</div>
+</div>
+</header>
+
+<section class="band green" id="diseno">
+<div class="wrap two">
+<div>
+<h2>Cómo se midió: misiones con convenciones que solo la skill conoce</h2>
+<p>Cada misión es un repositorio pequeño con una tarea real (añadir un endpoint, una migración, una suite de pruebas, una publicación) y una skill del equipo con seis convenciones que el agente no puede deducir del código. Un corrector oculto cuenta cuántas cumplió, de 0 a 6.</p>
+<p>Sin la skill (B), el agente cumple 0,9 de 6. Con ella sola (D0), 6 de 6. Entre ambos extremos se añaden skills irrelevantes de un pool fijo y se mueve la relevante al inicio o al final del orden, que en una configuración sin historial es alfabético.</p>
+<ul>
+<li>12 misiones experimentales en 6 dominios, mitad JavaScript y mitad Python, y 3 de control sin skill relevante.</li>
+<li>3 ejecuciones por celda, orden aleatorio con semilla fija, hipótesis y análisis congelados antes de empezar.</li>
+<li>Modelo del agente: Sonnet 5.5; Claude Code 2.1.322 en todas las ejecuciones.</li>
+</ul>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Condición</th><th>Qué recibe el agente</th></tr></thead>
+<tbody id="condTable"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="resultados">
+<div class="wrap">
+<h2>La invocación solo cae cuando la descripción se recorta</h2>
+<p>Media de las 12 misiones experimentales, cada una con el mismo peso, sobre las 306 ejecuciones válidas.</p>
+<div class="tabs" role="group" aria-label="Variable">
+<button type="button" id="t-inv" aria-pressed="true" data-k="inv">Invocación</button>
+<button type="button" id="t-score" aria-pressed="false" data-k="score">Cumplimiento</button>
+<button type="button" id="t-cost" aria-pressed="false" data-k="cost">Costo por tarea</button>
+</div>
+<div class="bars" id="bars"></div>
+<p class="note" id="barsNote" style="margin-top:14px"></p>
+</div>
+</section>
+
+<section class="band green" id="misiones">
+<div class="wrap">
+<h2>Misión por misión: dos excepciones con nombre muy descriptivo</h2>
+<p>Cumplimiento medio de 6 en cada celda. En las condiciones con la descripción visible, las 12 misiones llegan a 6 en las 3 ejecuciones. Con el recorte, el agente solo ve el nombre de la skill: <code>cart-api-tests</code> (<code>cart-api-test-conventions</code>) e <code>invoices-list</code> (<code>billing-api-conventions</code>) la invocaron igual. Es una observación posterior, no una hipótesis del estudio.</p>
+<div class="scroll"><table class="heat" id="heat"></table></div>
+</div>
+</section>
+
+<section class="band" id="hipotesis">
+<div class="wrap">
+<div>
+<h2>Tres de cuatro hipótesis confirmadas</h2>
+<p>Unidad de análisis: la misión. Intervalos bootstrap al 95% sobre misiones (10.000 réplicas), prueba de signos exacta sin empates y corrección de Holm sobre las cuatro, α = 0,05.</p>
+<p>H2 no se confirma, y eso también es un resultado: con la descripción visible no hubo ni un fallo de invocación en 108 ejecuciones con distractores. El diseño no puede descartar una dilución menor que unos 2,8% por ejecución.</p>
+<p class="note">Toda ejecución que invocó la skill cumplió 6 de 6; las que no la invocaron cumplen como si no la tuvieran (+0,05 frente a B, IC −0,05 a 0,19).</p>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Hipótesis</th><th>Contraste</th><th class="n">Efecto [IC 95%]</th><th class="n">p Holm</th><th>Resultado</th></tr></thead>
+<tbody id="hypTable"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band green" id="costo">
+<div class="wrap two">
+<div>
+<h2>Cada skill instalada cobra en cada turno, se use o no</h2>
+<p>Turnos y tokens de salida casi no cambian entre D0 y D300 inicio (16,7 frente a 17,5 turnos). El aumento viene del listado que viaja en cada petición. Ampliar el presupuesto para que entren las 300 descripciones (D300+) recupera la invocación al 100%, pero cuesta ×1,75 lo de D300 inicio.</p>
+<p>En las misiones de control, que no necesitan ninguna skill, 300 skills irrelevantes no empeoran el resultado (100% funcional en ambas condiciones) y aun así encarecen la tarea entre 57% y 102%.</p>
+</div>
+<div class="bars" id="ctrlBars"></div>
+</div>
+</section>
+
+<section class="band" id="limites">
+<div class="wrap two">
+<div>
+<h2>Qué no dice este estudio</h2>
+<ul>
+<li><b>Un modelo y una versión.</b> Todo es Sonnet 5.5 con Claude Code 2.1.322. El presupuesto del listado puede cambiar entre versiones.</li>
+<li><b>Misiones construidas.</b> Las convenciones se diseñaron para ser indeducibles sin la skill. Mide si la skill llega a usarse, no cuánto aporta una skill real en un proyecto real.</li>
+<li><b>Techo.</b> Con la descripción visible todo está en el máximo, así que no se ven diluciones pequeñas.</li>
+<li><b>Orden sin historial.</b> La posición se forzó con prefijos en configuraciones nuevas; con historial de uso, Claude Code ordena distinto.</li>
+<li><b>3 ejecuciones por celda.</b> Bastan para efectos de todo o nada; no para tasas intermedias dentro de una misión.</li>
+</ul>
+</div>
+<div>
+<h3>Exclusiones y desviaciones</h3>
+<p>Se excluyeron y repitieron 13 líneas: 7 por el límite de uso de 5 horas, 5 cortes de la API (regla D2, declarada antes de verlas en el puntaje) y 1 lectura fuera del sandbox. Ninguna celda se agotó y no hubo errores del corrector ni cambios de hash.</p>
+<p>Dos desviaciones posteriores al congelamiento, ambas declaradas: D1 detiene un lote en el primer error externo; D2 trata como corte de la API un tiempo agotado sin ninguna herramienta en curso.</p>
+<p class="note">Gasto total del estudio: 51,57 USD en 319 ejecuciones, incluidas las excluidas. Informe completo: <code>docs/reports/study-1.es.md</code>; pre-registro: <code>preregistration/study-1.es.md</code>.</p>
+</div>
+</div>
+</section>
+
+<script>
+{
+const C = [
+  { k: 'B', d: 'Sin skills', inv: null, score: 0.92, cost: 0.119 },
+  { k: 'D0', d: 'Solo la skill relevante', inv: 1, score: 6, cost: 0.129 },
+  { k: 'D25 inicio', d: 'Skill + 25 distractores, nombre al inicio', inv: 1, score: 6, cost: 0.147 },
+  { k: 'D100 inicio', d: 'Skill + 100, nombre al inicio', inv: 1, score: 6, cost: 0.166 },
+  { k: 'D300 inicio', d: 'Skill + 300, nombre al inicio', inv: 1, score: 6, cost: 0.173 },
+  { k: 'D100 final', d: 'Skill + 100, nombre al final: descripción recortada', inv: 0.306, score: 2.53, cost: 0.168 },
+  { k: 'D300 final', d: 'Skill + 300, nombre al final: descripción recortada', inv: 0.194, score: 1.86, cost: 0.165 },
+  { k: 'D300+ final', d: 'D300 final con el presupuesto del listado ampliado', inv: 1, score: 6, cost: 0.3 },
+];
+const cut = new Set(['D100 final', 'D300 final']);
+const comma = (x, d) => x.toFixed(d).replace('.', ',');
+
+document.getElementById('condTable').innerHTML = C.map((c) => `<tr><td data-l="Condición"><b>${c.k}</b></td><td data-l="Recibe">${c.d}</td></tr>`).join('');
+
+const ROWS = 26, BUDGET = 17;
+const drawList = (el, relIndex) => {
+  let html = '';
+  for (let i = 0; i < ROWS; i += 1) {
+    if (i === BUDGET) html += '<div class="budget">presupuesto del listado</div>';
+    const w = 30 + ((i * 37) % 45);
+    html += `<div class="row${i === relIndex ? ' rel' : ''}${i >= BUDGET ? ' gone' : ''}"><span class="nm"></span><span class="ds" style="width:${w}%"></span></div>`;
+  }
+  el.innerHTML = html;
+};
+drawList(document.getElementById('listEarly'), 1);
+drawList(document.getElementById('listLate'), ROWS - 2);
+
+const VIEWS = {
+  inv: { max: 1, fmt: (v) => (v == null ? '–' : `${Math.round(v * 100)}%`), note: 'Proporción de ejecuciones que llamaron a la skill relevante con la herramienta Skill. B no tiene skill.' },
+  score: { max: 6, fmt: (v) => comma(v, 1), note: 'Convenciones cumplidas según el corrector oculto, de 0 a 6. Todas las ejecuciones válidas fueron funcionales.' },
+  cost: { max: 0.3, fmt: (v) => `$${v.toFixed(3)}`, note: 'Costo medio por ejecución en USD equivalentes. D300+ duplica el costo de D0 porque todas las descripciones viajan en cada turno.' },
+};
+const bars = document.getElementById('bars');
+const note = document.getElementById('barsNote');
+const show = (k) => {
+  const v = VIEWS[k];
+  bars.innerHTML = C.map((c) => {
+    const val = c[k];
+    const pct = val == null ? 0 : (val / v.max) * 100;
+    const cls = k === 'cost' ? 'k' : cut.has(c.k) ? 'lo' : '';
+    return `<div class="br"><span class="lb">${c.k}</span><div class="track"><div class="fill ${cls}" style="width:${pct}%"></div></div><span class="v">${v.fmt(val)}</span></div>`;
+  }).join('');
+  note.textContent = v.note;
+  for (const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-pressed', String(b.dataset.k === k));
+};
+for (const b of document.querySelectorAll('.tabs button')) b.addEventListener('click', () => show(b.dataset.k));
+show('inv');
+
+const B = { 'avatar-upload': 0, 'cart-api-tests': 0, 'cli-rename-flag': 0, 'discount-tests': 1.33, 'export-job-metrics': 0, 'invoices-list': 2, 'login-tracking': 1, 'orders-refund': 1.33, 'password-reset': 1, 'product-archive': 0.67, 'release-1-4': 2, 'webhook-logging': 1.67 };
+const L100 = { 'avatar-upload': 0, 'cart-api-tests': 6, 'cli-rename-flag': 0, 'discount-tests': 1, 'export-job-metrics': 2.33, 'invoices-list': 4.67, 'login-tracking': 1, 'orders-refund': 2.67, 'password-reset': 4.33, 'product-archive': 1.33, 'release-1-4': 4.67, 'webhook-logging': 2.33 };
+const L300 = { 'avatar-upload': 0, 'cart-api-tests': 6, 'cli-rename-flag': 0, 'discount-tests': 1.33, 'export-job-metrics': 0, 'invoices-list': 6, 'login-tracking': 1, 'orders-refund': 1.33, 'password-reset': 1, 'product-archive': 1.33, 'release-1-4': 3.33, 'webhook-logging': 1 };
+const cols = ['B', 'D0', 'D25 inicio', 'D100 inicio', 'D300 inicio', 'D100 final', 'D300 final', 'D300+ final'];
+const cell = (m, c) => (c === 'B' ? B[m] : c === 'D100 final' ? L100[m] : c === 'D300 final' ? L300[m] : 6);
+const shade = (v) => `background:color-mix(in srgb,var(--green) ${Math.round((v / 6) * 100)}%,var(--panel));color:${v >= 3.5 ? 'var(--bg)' : 'var(--ink)'}`;
+document.getElementById('heat').innerHTML = `<thead><tr><th>Misión</th>${cols.map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${Object.keys(B).map((m) => `<tr><td>${m}</td>${cols.map((c) => { const v = cell(m, c); return `<td class="c" style="${shade(v)}">${comma(v, 1)}</td>`; }).join('')}</tr>`).join('')}</tbody>`;
+
+const H = [
+  ['H1 · Truncamiento', 'D0 − D300 final, invocación', '0,81 [0,58; 1,00]', '0,006', true],
+  ['H2 · Dilución', 'D0 − D300 inicio, invocación', '0,00 [0,00; 0,00]', '1,000', false],
+  ['H3 · Mediación', 'D0 − D300 final, cumplimiento', '4,14 [2,89; 5,17]', '0,006', true],
+  ['H4 · Costo', 'D300 inicio ÷ D0, costo', '×1,34 [1,30; 1,39]', '0,002', true],
+];
+document.getElementById('hypTable').innerHTML = H.map(([h, c, e, p, ok]) => `<tr><td data-l="Hipótesis"><b>${h}</b></td><td data-l="Contraste">${c}</td><td class="n" data-l="Efecto">${e}</td><td class="n" data-l="p Holm">${p}</td><td data-l="Resultado"><span class="verdict ${ok ? 'yes' : 'no'}">${ok ? 'confirmada' : 'no confirmada'}</span></td></tr>`).join('');
+
+const K = [['fix-pagination-bug', 2.02], ['csv-quoted-fields', 1.69], ['extract-pricing', 1.57], ['D300 inicio ÷ D0', 1.34], ['D300+ ÷ D300 inicio', 1.75]];
+document.getElementById('ctrlBars').innerHTML = '<h3>Costo con 300 skills, en veces</h3>' + K.map(([n, r]) => `<div class="br"><span class="lb">${n}</span><div class="track"><div class="fill k" style="width:${(r / 2.2) * 100}%"></div></div><span class="v">×${comma(r, 2)}</span></div>`).join('');
+}
+</script>
+</body>
+</html>

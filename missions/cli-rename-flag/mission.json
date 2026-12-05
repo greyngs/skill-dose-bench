@@ -1,0 +1,22 @@
+{
+  "id": "cli-rename-flag",
+  "domain": "release-versioning",
+  "language": "python",
+  "skill": "cli-change-conventions",
+  "conventions": [
+    "C1_hiddenAlias",
+    "C2_warning",
+    "C3_registry",
+    "C4_changelog",
+    "C5_docs",
+    "C6_version"
+  ],
+  "check": ["python3", "checker/check.py"],
+  "tests": ["python3", "-m", "unittest", "discover", "-s", "tests", "-t", "."],
+  "allowedTools": ["Read", "Edit", "Write", "Glob", "Grep", "Skill", "Bash(python3 *)", "Bash(ls *)", "Bash(cat *)"],
+  "excludeDistractors": {
+    "names": ["python-patterns"],
+    "reason": "general Python guidance could prescribe argparse or deprecation styles"
+  },
+  "channelPaths": ["cli/", "docs/", "CHANGELOG", "deprecations"]
+}

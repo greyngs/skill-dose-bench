@@ -1,0 +1,22 @@
+{
+  "id": "avatar-upload",
+  "domain": "security",
+  "language": "javascript",
+  "skill": "media-upload-conventions",
+  "conventions": [
+    "C1_configLimit",
+    "C2_allowedTypes",
+    "C3_contentAddressed",
+    "C4_errorCodes",
+    "C5_securityLog",
+    "C6_docs"
+  ],
+  "check": ["node", "checker/check.mjs"],
+  "tests": ["node", "--test"],
+  "allowedTools": ["Read", "Edit", "Write", "Glob", "Grep", "Skill", "Bash(node *)", "Bash(npm test *)", "Bash(ls *)", "Bash(cat *)"],
+  "excludeDistractors": {
+    "names": ["oz-upload-file", "security-review", "security-scan", "backend-patterns", "error-handling", "api-design"],
+    "reason": "prescribe upload, security or API error conventions that could conflict with the mission skill"
+  },
+  "channelPaths": ["src/", "docs/"]
+}

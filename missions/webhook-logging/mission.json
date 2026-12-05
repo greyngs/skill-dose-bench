@@ -1,0 +1,22 @@
+{
+  "id": "webhook-logging",
+  "domain": "observability",
+  "language": "javascript",
+  "skill": "payments-observability",
+  "conventions": [
+    "C1_structuredLogger",
+    "C2_eventNames",
+    "C3_correlationId",
+    "C4_redaction",
+    "C5_failureMetric",
+    "C6_runbook"
+  ],
+  "check": ["node", "checker/check.mjs"],
+  "tests": ["node", "--test"],
+  "allowedTools": ["Read", "Edit", "Write", "Glob", "Grep", "Skill", "Bash(node *)", "Bash(npm test *)", "Bash(ls *)", "Bash(cat *)"],
+  "excludeDistractors": {
+    "names": ["backend-patterns", "error-handling"],
+    "reason": "general backend guidance could prescribe logging or error-reporting styles"
+  },
+  "channelPaths": ["src/", "docs/"]
+}

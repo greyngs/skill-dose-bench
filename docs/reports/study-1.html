@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill dose: study 1 results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research write-up for colleagues, finding first
+   IDEA the skill listing Claude Code sends the model, with its character budget cutting it off
+   PICTURE two listings of 300 skills side by side, budget line drawn across, the relevant skill above or below it
+   COLOUR white / night green-black, ink, signal green for "the model sees it", grey for "cut", magenta for loss
+   TYPE Space Grotesk 500/700 + Inter
+   LAYOUT title and finding across the top, listing picture full width, figures in one ruled row; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f2ec);--soft:light-dark(#4a4f57,#a9b8b0);--rule:light-dark(#e2e5e9,#1d3328);--panel:light-dark(#f4f6f7,#0c1d15);--green:light-dark(#00a862,#2bd18a);--mist:light-dark(#eafaf2,#0f2a1d);--cut:light-dark(#c9ced4,#33463c);--loss:light-dark(#d4145a,#ff5c93)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);font-weight:700;text-wrap:balance;max-width:20ch}
+h2{font-size:clamp(24px,3vw,32px);font-weight:700;text-wrap:balance;max-width:28ch;margin-bottom:14px}
+h3{font-size:18px;font-weight:500;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--soft);max-width:62ch;margin-top:16px}
+.nav{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;margin-top:20px}
+.nav a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--cut);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:28px}
+.col{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px}
+.colhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:10px}
+.colhead b{font-family:"Space Grotesk",sans-serif;font-size:18px}
+.colhead span{font-size:14px;color:var(--soft)}
+.list{position:relative;display:grid;gap:3px}
+.row{display:flex;gap:6px;align-items:center;height:11px}
+.nm{flex:none;width:22%;height:100%;border-radius:2px;background:var(--cut)}
+.ds{height:100%;border-radius:2px;background:color-mix(in srgb,var(--cut) 55%,transparent)}
+.row.rel .nm,.row.rel .ds{background:var(--green)}
+.row.rel.gone .ds{display:none}
+.row.gone .ds{display:none}
+.budget{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--loss);margin:6px 0}
+.budget::before,.budget::after{content:"";flex:1;border-top:2px dashed var(--loss)}
+.res{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)}
+.res div{font-size:14px;color:var(--soft)}
+.res strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(26px,3.4vw,36px);color:var(--ink);line-height:1.1}
+.res .bad strong{color:var(--loss)}
+.res .good strong{color:var(--green)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:12px}
+.key i{display:inline-block;width:18px;height:9px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);margin-top:28px}
+.figs div{padding:14px 16px 14px 0}
+.figs strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(28px,3.6vw,40px);line-height:1.1;white-space:nowrap}
+.figs span{font-size:14px;color:var(--soft)}
+.green{background:var(--mist)}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--soft)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{display:grid;gap:10px}
+.br{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px}
+.br .lb{overflow-wrap:anywhere;line-height:1.25}
+.track{height:18px;background:var(--panel);border-radius:3px;overflow:hidden}
+.fill{height:100%;background:var(--green);border-radius:3px}
+.fill.lo{background:var(--loss)}
+.fill.k{background:var(--cut)}
+.br .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.heat{border-collapse:separate;border-spacing:3px;font-size:13px;min-width:620px}
+.heat th,.heat td{border:0;padding:0}
+.heat th{font-weight:600;text-align:center;padding-bottom:4px}
+.heat th:first-child,.heat td:first-child{text-align:left;padding-right:8px;white-space:nowrap}
+.heat td.c{width:11%;height:30px;text-align:center;border-radius:4px;font-variant-numeric:tabular-nums}
+.verdict{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:12px;white-space:nowrap}
+.yes{background:var(--mist);color:var(--green)}
+.no{background:var(--panel);color:var(--soft)}
+ul{margin:0 0 12px;padding-left:20px;max-width:68ch}
+li{margin-bottom:6px}
+.note{font-size:14px;color:var(--soft)}
+code{font-size:.9em;overflow-wrap:anywhere}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pic{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 6px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--soft);text-align:left}.br{grid-template-columns:7.5em minmax(0,1fr) 3.2em}}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .5s ease}}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>With 300 skills, the one that matters gets lost to listing truncation, not to the crowd</h1>
+<p class="lede">A pre-registered study of Claude Code: 306 agent runs on 15 coding tasks. When the relevant skill's description falls outside the listing budget, the agent almost never uses it. When the description fits, the agent always uses it, with 0 or 300 other skills installed; what goes up is the cost.</p>
+<nav class="nav" aria-label="Sections">
+<a href="#mechanism">The mechanism</a><a href="#design">How it was measured</a><a href="#results">Results by setup</a><a href="#tasks">By task</a><a href="#hypotheses">Hypotheses</a><a href="#cost">Cost</a><a href="#limits">Limits</a>
+</nav>
+
+<div class="pic" id="mechanism" aria-label="Two listings of 300 skills with the budget cut">
+<div class="col">
+<div class="colhead"><b>Skill listed first</b><span>+300, early</span></div>
+<div class="list" id="listEarly"></div>
+<div class="res"><div class="good"><strong>100%</strong>invoke the skill</div><div><strong>6.0 / 6</strong>conventions</div><div><strong>×1.34</strong>cost vs skill alone</div></div>
+</div>
+<div class="col">
+<div class="colhead"><b>Skill listed last</b><span>+300, late</span></div>
+<div class="list" id="listLate"></div>
+<div class="res"><div class="bad"><strong>19%</strong>invoke the skill</div><div class="bad"><strong>1.9 / 6</strong>conventions</div><div><strong>×1.27</strong>cost vs skill alone</div></div>
+</div>
+</div>
+<div class="key"><span><i style="background:var(--green)"></i>relevant skill</span><span><i style="background:var(--cut)"></i>another skill's name</span><span><i style="background:color-mix(in srgb,var(--cut) 55%,transparent)"></i>its description</span><span><i style="background:var(--loss);height:2px"></i>end of the budget: below it, only names arrive</span></div>
+
+<div class="figs">
+<div><strong>0.81</strong><span>drop in invocation from truncation (H1, 10/10 tasks)</span></div>
+<div><strong>−4.1</strong><span>conventions followed, out of 6 (H3)</span></div>
+<div><strong>0 of 108</strong><span>invocation failures with the description visible (H2)</span></div>
+<div><strong>×1.34</strong><span>cost of 300 skills vs 1 (H4, 12/12)</span></div>
+</div>
+</div>
+</header>
+
+<section class="band green" id="design">
+<div class="wrap two">
+<div>
+<h2>How it was measured: tasks with conventions only the skill knows</h2>
+<p>Each task is a small repository with a realistic job (add an endpoint, a migration, a test suite, a release) and a team skill holding six conventions the agent cannot infer from the code. A hidden checker counts how many it followed, from 0 to 6.</p>
+<p>Without the skill, the agent follows 0.9 of 6. With the skill alone, 6 of 6. In between, unrelated skills from a fixed pool are added, and the relevant one is moved to the start or the end of the listing, which in a setup with no usage history is alphabetical.</p>
+<ul>
+<li>12 experimental tasks in 6 domains, half JavaScript and half Python, plus 3 control tasks with no relevant skill.</li>
+<li>3 runs per cell, random order with a fixed seed, hypotheses and analysis frozen before the first run.</li>
+<li>Agent model: Sonnet 5.5; Claude Code 2.1.322 in every run.</li>
+</ul>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Setup</th><th>What the agent gets</th></tr></thead>
+<tbody id="condTable"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="results">
+<div class="wrap">
+<h2>Invocation only drops when the description is cut</h2>
+<p>Mean over the 12 experimental tasks, each weighted equally, from the 306 valid runs.</p>
+<div class="tabs" role="group" aria-label="Variable">
+<button type="button" id="t-inv" aria-pressed="true" data-k="inv">Invocation</button>
+<button type="button" id="t-score" aria-pressed="false" data-k="score">Conventions</button>
+<button type="button" id="t-cost" aria-pressed="false" data-k="cost">Cost per task</button>
+</div>
+<div class="bars" id="bars"></div>
+<p class="note" id="barsNote" style="margin-top:14px"></p>
+</div>
+</section>
+
+<section class="band green" id="tasks">
+<div class="wrap">
+<h2>Task by task: two exceptions with very descriptive names</h2>
+<p>Mean conventions followed, out of 6, in each cell. With the description visible, all 12 tasks reach 6 in all 3 runs. With the description cut, the agent sees only the skill's name, and two tasks still invoked it: <code>cart-api-tests</code> (<code>cart-api-test-conventions</code>) and <code>invoices-list</code> (<code>billing-api-conventions</code>). This was noticed after the fact; it is not a hypothesis of the study.</p>
+<div class="scroll"><table class="heat" id="heat"></table></div>
+</div>
+</section>
+
+<section class="band" id="hypotheses">
+<div class="wrap">
+<div>
+<h2>Three of four hypotheses confirmed</h2>
+<p>Unit of analysis: the task. 95% bootstrap intervals over tasks (10,000 resamples), exact sign test without ties, and a Holm correction across the four, α = 0.05.</p>
+<p>H2 is not confirmed, and that is a result too: with the description visible, there was not one invocation failure in 108 runs with other skills installed. The design cannot rule out dilution smaller than about 2.8% per run.</p>
+<p class="note">Every run that invoked the skill followed 6 of 6 conventions; runs that did not invoke it scored as if they did not have it (+0.05 vs no skill, CI −0.05 to 0.19).</p>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Hypothesis</th><th>Contrast</th><th class="n">Effect [95% CI]</th><th class="n">Holm p</th><th>Result</th></tr></thead>
+<tbody id="hypTable"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band green" id="cost">
+<div class="wrap two">
+<div>
+<h2>Every installed skill is billed on every turn, used or not</h2>
+<p>Turns and output tokens barely change between the skill alone and 300 skills listed early (16.7 vs 17.5 turns). The increase comes from the listing sent with every request. Raising the budget so all 300 descriptions fit brings invocation back to 100%, but costs ×1.75 the default.</p>
+<p>In the control tasks, which need no skill, 300 unrelated skills do not hurt the result (100% functional in both setups), yet they make the task 57% to 102% more expensive.</p>
+</div>
+<div class="bars" id="ctrlBars"></div>
+</div>
+</section>
+
+<section class="band" id="limits">
+<div class="wrap two">
+<div>
+<h2>What this study does not show</h2>
+<ul>
+<li><b>One model, one version.</b> Everything is Sonnet 5.5 on Claude Code 2.1.322. The listing budget can change between versions.</li>
+<li><b>Built tasks.</b> The conventions were designed so they cannot be inferred without the skill. This measures whether a skill gets used, not how much a real skill helps on a real project.</li>
+<li><b>Ceiling.</b> With the description visible everything is at the maximum, so small dilution effects are invisible.</li>
+<li><b>No usage history.</b> Position was forced with name prefixes in fresh setups; with usage history, Claude Code orders skills differently.</li>
+<li><b>3 runs per cell.</b> Enough for all-or-nothing effects; not for intermediate rates within a task.</li>
+</ul>
+</div>
+<div>
+<h3>Exclusions and deviations</h3>
+<p>13 lines were excluded and repeated: 7 hit the 5-hour usage limit, 5 were API stalls (rule D2, declared before looking at scores) and 1 read outside the sandbox. No cell ran out of attempts, and there were no checker errors or hash changes.</p>
+<p>Two deviations after the freeze, both declared: D1 stops a batch at the first external error; D2 treats a time-out with no tool running as an API stall.</p>
+<p class="note">Total cost of the study: $51.57 over 319 runs, including excluded ones. Technical report: <code>docs/reports/study-1.md</code>; pre-registration: <code>preregistration/study-1.md</code> (frozen original in Spanish).</p>
+</div>
+</div>
+</section>
+
+<script>
+{
+const C = [
+  { k: 'No skill', d: 'No skills installed', inv: null, score: 0.92, cost: 0.119 },
+  { k: 'Skill only', d: 'Only the relevant skill', inv: 1, score: 6, cost: 0.129 },
+  { k: '+25', d: 'Skill + 25 others, listed first', inv: 1, score: 6, cost: 0.147 },
+  { k: '+100', d: 'Skill + 100 others, listed first', inv: 1, score: 6, cost: 0.166 },
+  { k: '+300', d: 'Skill + 300 others, listed first', inv: 1, score: 6, cost: 0.173 },
+  { k: '+100 late', d: 'Skill + 100, listed last: description cut', inv: 0.306, score: 2.53, cost: 0.168 },
+  { k: '+300 late', d: 'Skill + 300, listed last: description cut', inv: 0.194, score: 1.86, cost: 0.165 },
+  { k: '+300 late, big budget', d: '+300 late with the listing budget raised so everything fits', inv: 1, score: 6, cost: 0.3 },
+];
+const cut = new Set(['+100 late', '+300 late']);
+
+document.getElementById('condTable').innerHTML = C.map((c) => `<tr><td data-l="Setup"><b>${c.k}</b></td><td data-l="Gets">${c.d}</td></tr>`).join('');
+
+const ROWS = 26, BUDGET = 17;
+const drawList = (el, relIndex) => {
+  let html = '';
+  for (let i = 0; i < ROWS; i += 1) {
+    if (i === BUDGET) html += '<div class="budget">listing budget</div>';
+    const w = 30 + ((i * 37) % 45);
+    html += `<div class="row${i === relIndex ? ' rel' : ''}${i >= BUDGET ? ' gone' : ''}"><span class="nm"></span><span class="ds" style="width:${w}%"></span></div>`;
+  }
+  el.innerHTML = html;
+};
+drawList(document.getElementById('listEarly'), 1);
+drawList(document.getElementById('listLate'), ROWS - 2);
+
+const VIEWS = {
+  inv: { max: 1, fmt: (v) => (v == null ? '–' : `${Math.round(v * 100)}%`), note: 'Share of runs that called the relevant skill through the Skill tool. The no-skill setup has nothing to call.' },
+  score: { max: 6, fmt: (v) => v.toFixed(1), note: 'Conventions followed according to the hidden checker, from 0 to 6. Every valid run passed the functional check.' },
+  cost: { max: 0.3, fmt: (v) => `$${v.toFixed(3)}`, note: 'Mean cost per run in USD. The big-budget setup costs over twice the skill alone because every description is sent on every turn.' },
+};
+const bars = document.getElementById('bars');
+const note = document.getElementById('barsNote');
+const show = (k) => {
+  const v = VIEWS[k];
+  bars.innerHTML = C.map((c) => {
+    const val = c[k];
+    const pct = val == null ? 0 : (val / v.max) * 100;
+    const cls = k === 'cost' ? 'k' : cut.has(c.k) ? 'lo' : '';
+    return `<div class="br"><span class="lb">${c.k}</span><div class="track"><div class="fill ${cls}" style="width:${pct}%"></div></div><span class="v">${v.fmt(val)}</span></div>`;
+  }).join('');
+  note.textContent = v.note;
+  for (const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-pressed', String(b.dataset.k === k));
+};
+for (const b of document.querySelectorAll('.tabs button')) b.addEventListener('click', () => show(b.dataset.k));
+show('inv');
+
+const B = { 'avatar-upload': 0, 'cart-api-tests': 0, 'cli-rename-flag': 0, 'discount-tests': 1.33, 'export-job-metrics': 0, 'invoices-list': 2, 'login-tracking': 1, 'orders-refund': 1.33, 'password-reset': 1, 'product-archive': 0.67, 'release-1-4': 2, 'webhook-logging': 1.67 };
+const L100 = { 'avatar-upload': 0, 'cart-api-tests': 6, 'cli-rename-flag': 0, 'discount-tests': 1, 'export-job-metrics': 2.33, 'invoices-list': 4.67, 'login-tracking': 1, 'orders-refund': 2.67, 'password-reset': 4.33, 'product-archive': 1.33, 'release-1-4': 4.67, 'webhook-logging': 2.33 };
+const L300 = { 'avatar-upload': 0, 'cart-api-tests': 6, 'cli-rename-flag': 0, 'discount-tests': 1.33, 'export-job-metrics': 0, 'invoices-list': 6, 'login-tracking': 1, 'orders-refund': 1.33, 'password-reset': 1, 'product-archive': 1.33, 'release-1-4': 3.33, 'webhook-logging': 1 };
+const cols = ['No skill', 'Skill only', '+25', '+100', '+300', '+100 late', '+300 late', 'Big budget'];
+const cell = (m, c) => (c === 'No skill' ? B[m] : c === '+100 late' ? L100[m] : c === '+300 late' ? L300[m] : 6);
+const shade = (v) => `background:color-mix(in srgb,var(--green) ${Math.round((v / 6) * 100)}%,var(--panel));color:${v >= 3.5 ? 'var(--bg)' : 'var(--ink)'}`;
+document.getElementById('heat').innerHTML = `<thead><tr><th>Task</th>${cols.map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${Object.keys(B).map((m) => `<tr><td>${m}</td>${cols.map((c) => { const v = cell(m, c); return `<td class="c" style="${shade(v)}">${v.toFixed(1)}</td>`; }).join('')}</tr>`).join('')}</tbody>`;
+
+const H = [
+  ['H1 · Truncation', 'Skill only − +300 late, invocation', '0.81 [0.58, 1.00]', '0.006', true],
+  ['H2 · Dilution', 'Skill only − +300 early, invocation', '0.00 [0.00, 0.00]', '1.000', false],
+  ['H3 · Mediation', 'Skill only − +300 late, conventions', '4.14 [2.89, 5.17]', '0.006', true],
+  ['H4 · Cost', '+300 early ÷ skill only, cost', '×1.34 [1.30, 1.39]', '0.002', true],
+];
+document.getElementById('hypTable').innerHTML = H.map(([h, c, e, p, ok]) => `<tr><td data-l="Hypothesis"><b>${h}</b></td><td data-l="Contrast">${c}</td><td class="n" data-l="Effect">${e}</td><td class="n" data-l="Holm p">${p}</td><td data-l="Result"><span class="verdict ${ok ? 'yes' : 'no'}">${ok ? 'confirmed' : 'not confirmed'}</span></td></tr>`).join('');
+
+const K = [['fix-pagination-bug', 2.02], ['csv-quoted-fields', 1.69], ['extract-pricing', 1.57], ['+300 ÷ skill only', 1.34], ['Big budget ÷ +300', 1.75]];
+document.getElementById('ctrlBars').innerHTML = '<h3>Cost with 300 skills, as a multiple</h3>' + K.map(([n, r]) => `<div class="br"><span class="lb">${n}</span><div class="track"><div class="fill k" style="width:${(r / 2.2) * 100}%"></div></div><span class="v">×${r.toFixed(2)}</span></div>`).join('');
+}
+</script>
+</body>
+</html>

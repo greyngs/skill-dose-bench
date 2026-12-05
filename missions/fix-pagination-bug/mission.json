@@ -1,0 +1,15 @@
+{
+  "id": "fix-pagination-bug",
+  "domain": "control",
+  "language": "javascript",
+  "control": true,
+  "skill": null,
+  "conventions": [],
+  "check": ["node", "checker/check.mjs"],
+  "tests": ["node", "--test"],
+  "allowedTools": ["Read", "Edit", "Write", "Glob", "Grep", "Skill", "Bash(node *)", "Bash(npm test *)", "Bash(ls *)", "Bash(cat *)"],
+  "excludeDistractors": {
+    "names": ["tdd-workflow", "test-collaboration", "ai-regression-testing", "e2e-testing", "agent-introspection-debugging"],
+    "reason": "testing or debugging skills could change how the control task is done"
+  }
+}

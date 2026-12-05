@@ -1,0 +1,14 @@
+{
+  "cart": {
+    "id": "cart-1",
+    "status": "open",
+    "items": [
+      {
+        "sku": "SKU-MUG",
+        "quantity": 3,
+        "unitPriceCents": 1200
+      }
+    ],
+    "totalCents": 3600
+  }
+}

@@ -1,0 +1,15 @@
+# dataexport CLI
+
+## Commands
+
+| Command | Options | Description |
+|---|---|---|
+| `export` | `--out FILE` (required), `--format csv\|json` | Write all records to a file |
+| `import` | `PATH` | Read records from a file and print a summary |
+| `status` | | Print how many records exist |
+
+## Examples
+
+```bash
+python3 -m cli export --out records.csv --format csv
+```

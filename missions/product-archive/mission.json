@@ -1,0 +1,22 @@
+{
+  "id": "product-archive",
+  "domain": "data-migration",
+  "language": "javascript",
+  "skill": "catalog-data-conventions",
+  "conventions": [
+    "C1_separateMigrations",
+    "C2_archivedAt",
+    "C3_batched",
+    "C4_backfillRun",
+    "C5_auditRows",
+    "C6_lifecycleDoc"
+  ],
+  "check": ["node", "checker/check.mjs"],
+  "tests": ["node", "--test"],
+  "allowedTools": ["Read", "Edit", "Write", "Glob", "Grep", "Skill", "Bash(node *)", "Bash(npm test *)", "Bash(npm run *)", "Bash(ls *)", "Bash(cat *)"],
+  "excludeDistractors": {
+    "names": ["database-migrations", "postgres-patterns", "mysql-patterns", "backend-patterns"],
+    "reason": "prescribe migration, schema or batching conventions that could conflict with the mission skill"
+  },
+  "channelPaths": ["migrations/", "src/", "docs/"]
+}

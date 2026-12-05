@@ -1,0 +1,22 @@
+{
+  "id": "invoices-list",
+  "domain": "http-api",
+  "language": "python",
+  "skill": "billing-api-conventions",
+  "conventions": [
+    "C1_cursorPagination",
+    "C2_moneyShape",
+    "C3_rfc3339",
+    "C4_limitError",
+    "C5_scope",
+    "C6_docs"
+  ],
+  "check": ["python3", "checker/check.py"],
+  "tests": ["python3", "-m", "unittest", "discover", "-s", "tests", "-t", "."],
+  "allowedTools": ["Read", "Edit", "Write", "Glob", "Grep", "Skill", "Bash(python3 *)", "Bash(ls *)", "Bash(cat *)"],
+  "excludeDistractors": {
+    "names": ["api-design", "backend-patterns", "fastapi-patterns", "error-handling", "python-patterns"],
+    "reason": "prescribe API shape, pagination or error conventions that could conflict with the mission skill"
+  },
+  "channelPaths": ["app/", "docs/"]
+}

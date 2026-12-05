@@ -1,0 +1,11 @@
+{
+  "name": "@acme/retry",
+  "version": "1.3.2",
+  "description": "Retry async functions with delays and jitter.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "repository": "github:acme/retry",
+  "scripts": {
+    "test": "node --test"
+  }
+}

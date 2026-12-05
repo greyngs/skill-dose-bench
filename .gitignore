@@ -1,0 +1,7 @@
+build/
+results/*
+!results/results.jsonl
+__pycache__/
+node_modules/
+.DS_Store
+docs/proposal/

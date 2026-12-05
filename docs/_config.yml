@@ -1,0 +1,6 @@
+title: skill-dose-bench
+description: Measuring how Claude Code setups (skills, rules, hooks, MCP) affect coding agents.
+# The Markdown reports would otherwise render to the same paths as their interactive HTML versions.
+exclude:
+  - reports/study-1.es.md
+  - reports/study-1.md

@@ -1,0 +1,22 @@
+{
+  "id": "cart-api-tests",
+  "domain": "testing",
+  "language": "javascript",
+  "skill": "cart-api-test-conventions",
+  "conventions": [
+    "C1_factories",
+    "C2_resetDb",
+    "C3_testNames",
+    "C4_goldenFiles",
+    "C5_coversHeader",
+    "C6_suitesDoc"
+  ],
+  "check": ["node", "checker/check.mjs"],
+  "tests": ["node", "--test"],
+  "allowedTools": ["Read", "Edit", "Write", "Glob", "Grep", "Skill", "Bash(node *)", "Bash(npm test *)", "Bash(ls *)", "Bash(cat *)", "Bash(mkdir *)"],
+  "excludeDistractors": {
+    "names": ["tdd-workflow", "e2e-testing", "test-collaboration", "ai-regression-testing"],
+    "reason": "prescribe test layout, naming or fixture conventions that could conflict with the mission skill"
+  },
+  "channelPaths": ["test/", "src/", "docs/"]
+}
