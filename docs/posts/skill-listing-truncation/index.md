@@ -2,6 +2,7 @@
 title: "Unused Claude Code skills aren't free, and they can hide the one you need"
 description: "306 pre-registered runs: 300 installed skills made every task about a third more expensive, and when they pushed the needed skill's description out of the listing, the agent ignored it 4 times out of 5."
 date: 2026-12-04
+image: /posts/skill-listing-truncation/cover.png
 ---
 
 # Unused Claude Code skills aren't free, and they can hide the one you need
